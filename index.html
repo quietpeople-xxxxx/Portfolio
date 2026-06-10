@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deena Adamjee — Portfolio</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --bg: #faf8f5;
+        --ink: #1c1c1a;
+        --muted: #8a8780;
+        --border: #d9d5ce;
+        --accent: #8b3a2a;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "DM Sans", sans-serif;
+        font-weight: 400;
+        line-height: 1.7;
+      }
+
+      /* NAV */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 60px;
+        background: rgba(250, 248, 245, 0.92);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border);
+        z-index: 100;
+      }
+
+      .nav-name {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 18px;
+        font-weight: 400;
+        letter-spacing: 0.02em;
+        text-decoration: none;
+        color: var(--ink);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 36px;
+        list-style: none;
+      }
+
+      .nav-links a {
+        font-size: 13px;
+        font-weight: 400;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+
+      .nav-links a:hover {
+        color: var(--ink);
+      }
+
+      /* HERO */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 140px 60px 80px;
+        max-width: 900px;
+      }
+
+      .eyebrow {
+        font-size: 11px;
+        font-weight: 400;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 28px;
+      }
+
+      h1 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(52px, 8vw, 80px);
+        font-weight: 300;
+        line-height: 1.05;
+        letter-spacing: -0.01em;
+        margin-bottom: 16px;
+      }
+
+      .subheading {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(22px, 3vw, 30px);
+        font-weight: 300;
+        font-style: italic;
+        color: var(--muted);
+        margin-bottom: 36px;
+      }
+
+      .positioning {
+        font-size: 17px;
+        font-weight: 400;
+        line-height: 1.8;
+        max-width: 620px;
+        margin-bottom: 20px;
+      }
+
+      .about-blurb {
+        font-size: 15px;
+        color: var(--muted);
+        line-height: 1.85;
+        max-width: 580px;
+        margin-bottom: 36px;
+      }
+
+      .about-blurb em {
+        color: var(--accent);
+        font-style: normal;
+      }
+
+      /* TAGS */
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 44px;
+      }
+
+      .tag {
+        font-size: 12px;
+        font-weight: 400;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 5px 16px;
+      }
+
+      /* CTA */
+      .cta-row {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+      }
+
+      .btn-outline {
+        font-family: "DM Sans", sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        color: var(--ink);
+        border: 1px solid var(--ink);
+        background: transparent;
+        padding: 12px 28px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: background 0.22s, color 0.22s;
+        display: inline-block;
+      }
+
+      .btn-outline:hover {
+        background: var(--ink);
+        color: var(--bg);
+      }
+
+      .vibe-badge {
+        font-size: 11px;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        border: 1px solid var(--border);
+        padding: 5px 14px;
+        border-radius: 20px;
+      }
+
+      .vibe-badge span {
+        color: var(--accent);
+      }
+
+      /* DIVIDER */
+      .divider {
+        width: 60px;
+        height: 1px;
+        background: var(--border);
+        margin: 0 60px 80px;
+      }
+
+      /* SECTION */
+      section {
+        padding: 80px 60px;
+        border-top: 1px solid var(--border);
+      }
+
+      .section-label {
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 48px;
+      }
+
+      /* FOOTER */
+      footer {
+        padding: 40px 60px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      footer p {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      footer a {
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+
+      footer a:hover {
+        color: var(--ink);
+      }
+
+      /* MOBILE */
+      @media (max-width: 640px) {
+        nav {
+          padding: 16px 24px;
+        }
+        .nav-links {
+          gap: 20px;
+        }
+        .hero {
+          padding: 120px 24px 60px;
+        }
+        section {
+          padding: 60px 24px;
+        }
+        .divider {
+          margin: 0 24px 60px;
+        }
+        footer {
+          padding: 32px 24px;
+          flex-direction: column;
+          gap: 12px;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="#" class="nav-name">Deena Adamjee</a>
+      <ul class="nav-links">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero">
+      <p class="eyebrow">Dubai, UAE &nbsp;·&nbsp; Open to London</p>
+      <h1>Deena<br />Adamjee</h1>
+      <p class="subheading">Analyst. Builder. Creative.</p>
+      <p class="positioning">
+        Business analyst and strategist with a background in engineering, data,
+        and product. Building toward a career in fashion and beauty e-commerce —
+        where systems thinking meets creative direction.
+      </p>
+      <p class="about-blurb">
+        Based in Dubai, originally from Toronto. I hold a UAE Golden Visa, a
+        degree in Materials Science &amp; Engineering from the University of
+        Toronto, and an ECBA certification. I've scaled operations, built
+        process frameworks, and delivered case studies across energy, fintech,
+        and retail. <em>Oh — and I vibe coded this website.</em>
+      </p>
+      <div class="tags">
+        <span class="tag">surfing</span>
+        <span class="tag">beading</span>
+        <span class="tag">henna</span>
+        <span class="tag">vinyl records</span>
+        <span class="tag">south asian fashion</span>
+      </div>
+      <div class="cta-row">
+        <a href="cv.pdf" download class="btn-outline">Download CV →</a>
+        <span class="vibe-badge">vibe coded with <span>Claude ✦</span></span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <section id="work">
+      <p class="section-label">Work &amp; Projects</p>
+      <p style="color: var(--muted); font-size: 15px; max-width: 500px">
+        Projects coming soon — add your project cards here.
+      </p>
+    </section>
+
+    <section id="research">
+      <p class="section-label">Research</p>
+      <p style="color: var(--muted); font-size: 15px; max-width: 500px">
+        Research section coming soon.
+      </p>
+    </section>
+
+    <section id="skills">
+      <p class="section-label">Skills</p>
+      <p style="color: var(--muted); font-size: 15px; max-width: 500px">
+        Skills section coming soon.
+      </p>
+    </section>
+
+    <section id="contact">
+      <p class="section-label">Contact</p>
+      <p style="color: var(--muted); font-size: 15px; max-width: 500px">
+        Get in touch at
+        <a href="mailto:your@email.com" style="color: var(--ink)"
+          >your@email.com</a
+        >
+      </p>
+    </section>
+
+    <footer>
+      <p>© 2026 Deena Adamjee</p>
+      <p>
+        <a href="https://linkedin.com/in/yourprofile" target="_blank"
+          >LinkedIn</a
+        >
+      </p>
+    </footer>
+  </body>
+</html>

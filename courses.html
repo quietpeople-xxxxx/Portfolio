@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notable Courses — Deena Adamjee</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --bg: #faf8f5;
+        --ink: #1c1c1a;
+        --muted: #8a8780;
+        --border: #d9d5ce;
+        --accent: #8b3a2a;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "DM Sans", sans-serif;
+        font-weight: 400;
+        line-height: 1.7;
+      }
+
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 60px;
+        background: rgba(250, 248, 245, 0.92);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border);
+        z-index: 100;
+      }
+
+      .nav-name {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 18px;
+        font-weight: 400;
+        letter-spacing: 0.02em;
+        text-decoration: none;
+        color: var(--ink);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 36px;
+        list-style: none;
+      }
+
+      .nav-links a {
+        font-size: 13px;
+        font-weight: 400;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--ink);
+      }
+
+      .page {
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 140px 60px 100px;
+      }
+
+      .page-eyebrow {
+        font-size: 11px;
+        font-weight: 400;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+
+      .page-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(36px, 5vw, 54px);
+        font-weight: 300;
+        line-height: 1.1;
+        margin-bottom: 48px;
+      }
+
+      .degree-block {
+        border-left: 1px solid var(--accent);
+        padding-left: 28px;
+        margin-bottom: 64px;
+      }
+
+      .degree-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 22px;
+        font-weight: 400;
+        margin-bottom: 4px;
+      }
+
+      .degree-school {
+        font-size: 13px;
+        color: var(--muted);
+        letter-spacing: 0.04em;
+        margin-bottom: 20px;
+      }
+
+      .degree-desc {
+        font-size: 15px;
+        line-height: 1.85;
+        color: var(--ink);
+        margin-bottom: 16px;
+      }
+
+      .degree-minor {
+        font-size: 15px;
+        line-height: 1.85;
+        color: var(--muted);
+      }
+
+      .courses-label {
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 24px;
+      }
+
+      .course {
+        border-top: 1px solid var(--border);
+      }
+
+      .course:last-child {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .course-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 22px 0;
+        cursor: pointer;
+        user-select: none;
+        gap: 24px;
+      }
+
+      .course-header:hover .course-code {
+        color: var(--accent);
+      }
+
+      .course-left {
+        display: flex;
+        align-items: baseline;
+        gap: 20px;
+        flex: 1;
+      }
+
+      .course-code {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 20px;
+        font-weight: 400;
+        min-width: 90px;
+        transition: color 0.2s;
+      }
+
+      .course-oneliner {
+        font-size: 14px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .course-toggle {
+        font-size: 20px;
+        color: var(--muted);
+        transition: transform 0.25s;
+        flex-shrink: 0;
+        line-height: 1;
+      }
+
+      .course.open .course-toggle {
+        transform: rotate(45deg);
+        color: var(--accent);
+      }
+
+      .course-body {
+        display: none;
+        padding-bottom: 28px;
+        padding-left: 110px;
+      }
+
+      .course.open .course-body {
+        display: block;
+      }
+
+      .course-body ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .course-body ul li {
+        font-size: 15px;
+        line-height: 1.75;
+        color: var(--ink);
+        padding-left: 18px;
+        position: relative;
+      }
+
+      .course-body ul li::before {
+        content: "—";
+        position: absolute;
+        left: 0;
+        color: var(--accent);
+        font-size: 13px;
+      }
+
+      footer {
+        padding: 40px 60px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      footer p {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      footer a {
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      footer a:hover {
+        color: var(--ink);
+      }
+
+      @media (max-width: 640px) {
+        nav {
+          padding: 16px 24px;
+        }
+        .nav-links {
+          gap: 20px;
+        }
+        .page {
+          padding: 120px 24px 80px;
+        }
+        .course-body {
+          padding-left: 0;
+        }
+        .course-left {
+          flex-direction: column;
+          gap: 4px;
+        }
+        footer {
+          padding: 32px 24px;
+          flex-direction: column;
+          gap: 12px;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="index.html" class="nav-name">Deena Adamjee</a>
+      <ul class="nav-links">
+        <li><a href="work.html">Work</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="credentials.html">Credentials</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="page">
+      <p class="page-eyebrow">Academic Background</p>
+      <h1 class="page-title">Notable Courses</h1>
+
+      <div class="degree-block">
+        <p class="degree-title">
+          Bachelor of Engineering — Materials Science &amp; Engineering
+        </p>
+        <p class="degree-school">
+          University of Toronto &nbsp;·&nbsp; Minor in Environmental Engineering
+        </p>
+        <p class="degree-desc">
+          Materials Science &amp; Engineering is an interdisciplinary field
+          studying the structure, properties, and applications of all classes of
+          materials — metals, ceramics, glasses, and polymers — drawing on
+          chemistry, physics, metallurgy, and polymer science. As a discipline
+          that enables all technologies, the program is positioned at the
+          forefront of addressing global challenges with direct impact on
+          everyday life, spanning energy storage, renewable energy,
+          biomaterials, and advanced manufacturing.
+        </p>
+        <p class="degree-minor">
+          The Environmental Engineering minor complemented this foundation with
+          a focus on sustainability and systems thinking. Interdisciplinary
+          coursework covered topics including ecology in urban environments,
+          toxicology of metallic and organic contaminants, and reducing
+          environmental impacts in new product and process designs. Students who
+          complete the minor are recognised as University of Toronto
+          Sustainability Scholars.
+        </p>
+      </div>
+
+      <p class="courses-label">Course Breakdown</p>
+
+      <div class="course" id="mse498">
+        <div class="course-header" onclick="toggle('mse498')">
+          <div class="course-left">
+            <span class="course-code">MSE 498</span>
+            <span class="course-oneliner"
+              >Capstone: techno-economic analysis and engineering
+              feasibility</span
+            >
+          </div>
+          <span class="course-toggle">+</span>
+        </div>
+        <div class="course-body">
+          <ul>
+            <li>
+              Worked with fragmented, imperfect data to produce defensible,
+              decision-ready conclusions
+            </li>
+            <li>
+              Translated engineering and scientific processes into cost, risk,
+              and feasibility metrics
+            </li>
+            <li>
+              Distinguished between technical possibility and commercial
+              viability in project evaluation
+            </li>
+            <li>
+              Built and stress-tested assumptions rather than treating inputs as
+              fixed facts
+            </li>
+            <li>
+              Identified hidden cost drivers including energy intensity, land
+              footprint, and logistics friction
+            </li>
+            <li>
+              Evaluated projects within real-world system constraints:
+              regulation, integration, and scaling
+            </li>
+            <li>
+              Communicated complex analysis as clear, decision-oriented
+              narratives for non-technical audiences
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="course" id="for424">
+        <div class="course-header" onclick="toggle('for424')">
+          <div class="course-left">
+            <span class="course-code">FOR 424</span>
+            <span class="course-oneliner"
+              >Industrial manufacturing processes and CO₂-based materials</span
+            >
+          </div>
+          <span class="course-toggle">+</span>
+        </div>
+        <div class="course-body">
+          <ul>
+            <li>
+              Gained hands-on experience operating industrial manufacturing
+              equipment including injection molding, extrusion, and CNC milling
+              machinery
+            </li>
+            <li>
+              Developed practical understanding of CO₂-based material production
+              processes
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="course" id="mse403">
+        <div class="course-header" onclick="toggle('mse403')">
+          <div class="course-left">
+            <span class="course-code">MSE 403</span>
+            <span class="course-oneliner">Python for data analytics</span>
+          </div>
+          <span class="course-toggle">+</span>
+        </div>
+        <div class="course-body">
+          <ul>
+            <li>
+              Developed proficiency in Python for data analytics applications
+            </li>
+            <li>
+              Built a strong foundation for rapid tool acquisition across
+              analytics software platforms
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="course" id="mie304">
+        <div class="course-header" onclick="toggle('mie304')">
+          <div class="course-left">
+            <span class="course-code">MIE 304</span>
+            <span class="course-oneliner"
+              >Statistical process control and predictive modelling</span
+            >
+          </div>
+          <span class="course-toggle">+</span>
+        </div>
+        <div class="course-body">
+          <ul>
+            <li>
+              Applied statistical process control methods including CUSUM and
+              EWMA charts, process capability analysis, and acceptance sampling
+            </li>
+            <li>
+              Used Python and Minitab to analyze manufacturing data and build
+              predictive models
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="course" id="aps470">
+        <div class="course-header" onclick="toggle('aps470')">
+          <div class="course-left">
+            <span class="course-code">APS 470</span>
+            <span class="course-oneliner"
+              >Public health, climate risk, and engineering interventions</span
+            >
+          </div>
+          <span class="course-toggle">+</span>
+        </div>
+        <div class="course-body">
+          <ul>
+            <li>
+              Studied the intersection of public health and engineering, with a
+              focus on climate-related health risks
+            </li>
+            <li>
+              Explored how engineering interventions can improve
+              population-level health outcomes
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="course" id="env350">
+        <div class="course-header" onclick="toggle('env350')">
+          <div class="course-left">
+            <span class="course-code">ENV 350 / 221</span>
+            <span class="course-oneliner"
+              >Environmental policy and regulatory frameworks</span
+            >
+          </div>
+          <span class="course-toggle">+</span>
+        </div>
+        <div class="course-body">
+          <ul>
+            <li>
+              Analyzed the role of policy in addressing climate change and
+              environmental degradation
+            </li>
+            <li>
+              Evaluated the effectiveness of different regulatory and policy
+              frameworks for environmental outcomes
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>© 2026 Deena Adamjee</p>
+      <p>
+        <a href="https://linkedin.com/in/yourprofile" target="_blank"
+          >LinkedIn</a
+        >
+      </p>
+    </footer>
+
+    <script>
+      function toggle(id) {
+        const el = document.getElementById(id);
+        el.classList.toggle("open");
+      }
+    </script>
+  </body>
+</html>

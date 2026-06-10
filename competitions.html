@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Competitions & Leadership — Deena Adamjee</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --bg: #faf8f5;
+        --ink: #1c1c1a;
+        --muted: #8a8780;
+        --border: #d9d5ce;
+        --accent: #8b3a2a;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "DM Sans", sans-serif;
+        font-weight: 400;
+        line-height: 1.7;
+      }
+
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 60px;
+        background: rgba(250, 248, 245, 0.92);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border);
+        z-index: 100;
+      }
+
+      .nav-name {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 18px;
+        font-weight: 400;
+        letter-spacing: 0.02em;
+        text-decoration: none;
+        color: var(--ink);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 36px;
+        list-style: none;
+      }
+
+      .nav-links a {
+        font-size: 13px;
+        font-weight: 400;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--ink);
+      }
+
+      .page {
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 140px 60px 100px;
+      }
+
+      .page-eyebrow {
+        font-size: 11px;
+        font-weight: 400;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+
+      .page-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(36px, 5vw, 54px);
+        font-weight: 300;
+        line-height: 1.1;
+        margin-bottom: 64px;
+      }
+
+      .section-label {
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 32px;
+      }
+
+      .entries {
+        display: flex;
+        flex-direction: column;
+        gap: 48px;
+        margin-bottom: 72px;
+      }
+
+      .entry {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 40px;
+        padding-bottom: 48px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .entry:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
+      .entry-meta {
+        padding-top: 4px;
+      }
+
+      .entry-org {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 20px;
+        font-weight: 400;
+        line-height: 1.3;
+        margin-bottom: 8px;
+      }
+
+      .entry-date {
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+
+      .win-badge {
+        display: inline-block;
+        margin-top: 12px;
+        font-size: 11px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--accent);
+        border: 1px solid var(--accent);
+        border-radius: 20px;
+        padding: 4px 12px;
+      }
+
+      .entry-title {
+        font-size: 17px;
+        font-weight: 500;
+        margin-bottom: 16px;
+        line-height: 1.4;
+      }
+
+      .entry-body ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .entry-body ul li {
+        font-size: 15px;
+        line-height: 1.75;
+        color: var(--ink);
+        padding-left: 18px;
+        position: relative;
+      }
+
+      .entry-body ul li::before {
+        content: "—";
+        position: absolute;
+        left: 0;
+        color: var(--accent);
+        font-size: 13px;
+      }
+
+      footer {
+        padding: 40px 60px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      footer p {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      footer a {
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      footer a:hover {
+        color: var(--ink);
+      }
+
+      @media (max-width: 640px) {
+        nav {
+          padding: 16px 24px;
+        }
+        .nav-links {
+          gap: 20px;
+        }
+        .page {
+          padding: 120px 24px 80px;
+        }
+        .entry {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+        footer {
+          padding: 32px 24px;
+          flex-direction: column;
+          gap: 12px;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="index.html" class="nav-name">Deena Adamjee</a>
+      <ul class="nav-links">
+        <li><a href="work.html">Work</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="credentials.html">Credentials</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="page">
+      <p class="page-eyebrow">University of Toronto</p>
+      <h1 class="page-title">Competitions &amp; Leadership</h1>
+
+      <p class="section-label">Case Competitions</p>
+
+      <div class="entries">
+        <div class="entry">
+          <div class="entry-meta">
+            <p class="entry-org">Li-Cycle</p>
+            <p class="entry-date">48-hour competition</p>
+            <span class="win-badge">1st place · Internship awarded</span>
+          </div>
+          <div class="entry-body">
+            <p class="entry-title">Battery Collection Program Proposal</p>
+            <ul>
+              <li>
+                Competed against ~100 students; placed first and was awarded an
+                internship
+              </li>
+              <li>
+                Developed a full business proposal in 48 hours to design a
+                battery collection program, projecting a 10% revenue increase
+              </li>
+              <li>
+                Delivered the proposal directly to Li-Cycle's executive team
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-meta">
+            <p class="entry-org">Unilever</p>
+            <p class="entry-date">48-hour competition</p>
+            <span class="win-badge">1st place · Internship awarded</span>
+          </div>
+          <div class="entry-body">
+            <p class="entry-title">New Product Development Competition</p>
+            <ul>
+              <li>
+                Competed against ~100 students; placed first and was awarded an
+                internship
+              </li>
+              <li>
+                Conceptualised and developed a new confectionery chocolate
+                product within 48 hours meeting all judging criteria
+              </li>
+              <li>
+                Presented findings and recommendations to a panel of industry
+                judges
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <p class="section-label">Leadership</p>
+
+      <div class="entries">
+        <div class="entry">
+          <div class="entry-meta">
+            <p class="entry-org">Sustainable Engineers Association</p>
+            <p class="entry-date">Sept 2018 – Jan 2022</p>
+          </div>
+          <div class="entry-body">
+            <p class="entry-title">VP Career Fair &amp; VP Marketing</p>
+            <ul>
+              <li>
+                Organised and executed a career fair hosting ~300 students and
+                12 companies
+              </li>
+              <li>
+                Increased company contact rate by 18% by implementing MailChimp
+                for outreach automation
+              </li>
+              <li>
+                Doubled social media marketing efficiency by designing and
+                implementing a new content management system
+              </li>
+              <li>
+                Led a sub-team of 6, managing task delegation, meeting minutes,
+                and progress tracking via spreadsheets
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>© 2026 Deena Adamjee</p>
+      <p>
+        <a href="https://linkedin.com/in/yourprofile" target="_blank"
+          >LinkedIn</a
+        >
+      </p>
+    </footer>
+  </body>
+</html>

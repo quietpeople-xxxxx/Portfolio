@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Projects — Deena Adamjee</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *, *::before, *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --bg: #faf8f5;
+        --ink: #1c1c1a;
+        --muted: #8a8780;
+        --border: #d9d5ce;
+        --accent: #8b3a2a;
+        --surface: #f3f0eb;
+      }
+
+      html { scroll-behavior: smooth; }
+
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "DM Sans", sans-serif;
+        font-weight: 400;
+        line-height: 1.7;
+      }
+
+      /* ── NAV ── */
+      nav {
+        position: fixed;
+        top: 0; left: 0; right: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 60px;
+        background: rgba(250, 248, 245, 0.92);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border);
+        z-index: 100;
+      }
+      .nav-name {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 18px;
+        font-weight: 400;
+        letter-spacing: 0.02em;
+        text-decoration: none;
+        color: var(--ink);
+      }
+      .nav-links {
+        display: flex;
+        gap: 36px;
+        list-style: none;
+      }
+      .nav-links a {
+        font-size: 13px;
+        font-weight: 400;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover,
+      .nav-links a.active { color: var(--ink); }
+
+      /* ── PAGE WRAPPER ── */
+      .page {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 140px 60px 100px;
+      }
+
+      .page-eyebrow {
+        font-size: 11px;
+        font-weight: 400;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+
+      .page-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(36px, 5vw, 54px);
+        font-weight: 300;
+        line-height: 1.1;
+        margin-bottom: 16px;
+      }
+
+      .page-intro {
+        font-size: 15px;
+        color: var(--muted);
+        max-width: 560px;
+        line-height: 1.75;
+        margin-bottom: 56px;
+      }
+
+      /* ── TAB STRIP ── */
+      .tab-strip {
+        display: flex;
+        gap: 0;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 56px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .tab-strip::-webkit-scrollbar { display: none; }
+
+      .tab-btn {
+        background: none;
+        border: none;
+        border-bottom: 2px solid transparent;
+        margin-bottom: -1px;
+        padding: 10px 20px 12px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 12px;
+        font-weight: 400;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        cursor: pointer;
+        white-space: nowrap;
+        transition: color 0.2s, border-color 0.2s;
+      }
+      .tab-btn:hover { color: var(--ink); }
+      .tab-btn.active {
+        color: var(--ink);
+        border-bottom-color: var(--accent);
+      }
+
+      /* ── TAB PANELS ── */
+      .tab-panel { display: none; }
+      .tab-panel.active { display: block; }
+
+      /* ── PROJECT CARD ── */
+      .project-card {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        gap: 48px;
+        padding-bottom: 0;
+      }
+
+      /* LEFT COLUMN */
+      .card-meta {}
+
+      .card-category {
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 10px;
+      }
+
+      .card-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 22px;
+        font-weight: 400;
+        line-height: 1.3;
+        margin-bottom: 8px;
+      }
+
+      .card-subtitle {
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.6;
+        margin-bottom: 20px;
+      }
+
+      .card-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 24px;
+      }
+
+      .card-tag {
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 3px 10px;
+      }
+
+      .deliverables-label {
+        font-size: 10px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 8px;
+      }
+
+      .deliverables-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .deliverables-list li {
+        font-size: 12px;
+        color: var(--muted);
+        padding-left: 14px;
+        position: relative;
+        line-height: 1.5;
+      }
+
+      .deliverables-list li::before {
+        content: "—";
+        position: absolute;
+        left: 0;
+        color: var(--border);
+        font-size: 11px;
+      }
+
+      /* RIGHT COLUMN */
+      .card-body {}
+
+      .section-label {
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 10px;
+        margin-top: 28px;
+      }
+
+      .section-label:first-child { margin-top: 0; }
+
+      .card-brief {
+        font-size: 15px;
+        color: var(--ink);
+        line-height: 1.75;
+        margin-bottom: 0;
+      }
+
+      .divider-thin {
+        border: none;
+        border-top: 1px solid var(--border);
+        margin: 28px 0;
+      }
+
+      /* AI usage rows */
+      .ai-rows {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+
+      .ai-row {
+        display: grid;
+        grid-template-columns: 16px 1fr;
+        gap: 12px;
+        align-items: start;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .ai-row:last-child { border-bottom: none; }
+
+      .ai-row-icon {
+        margin-top: 3px;
+        color: var(--muted);
+      }
+
+      .ai-row-icon svg {
+        width: 14px;
+        height: 14px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        display: block;
+      }
+
+      .ai-row-text {
+        font-size: 14px;
+        line-height: 1.7;
+        color: var(--ink);
+      }
+
+      .ai-row-text strong {
+        font-weight: 500;
+      }
+
+      /* Transferability block */
+      .transferability {
+        background: var(--surface);
+        border-left: 2px solid var(--accent);
+        padding: 16px 20px;
+        border-radius: 0 4px 4px 0;
+      }
+
+      .transferability p {
+        font-size: 13px;
+        line-height: 1.7;
+        color: var(--ink);
+      }
+
+      .transferability p em {
+        font-style: italic;
+        color: var(--muted);
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        padding: 40px 60px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      footer p { font-size: 13px; color: var(--muted); }
+      footer a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+      footer a:hover { color: var(--ink); }
+
+      /* ── RESPONSIVE ── */
+      @media (max-width: 720px) {
+        nav { padding: 16px 24px; }
+        .nav-links { gap: 20px; }
+        .page { padding: 120px 24px 80px; }
+        .project-card {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+        .tab-btn { padding: 10px 14px 12px; font-size: 11px; }
+        footer { padding: 32px 24px; flex-direction: column; gap: 12px; text-align: center; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <nav>
+      <a href="index.html" class="nav-name">Deena Adamjee</a>
+      <ul class="nav-links">
+        <li><a href="work.html">Work</a></li>
+        <li><a href="projects.html" class="active">Projects</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="credentials.html">Credentials</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="page">
+      <p class="page-eyebrow">Selected Work</p>
+      <h1 class="page-title">AI Projects</h1>
+      <p class="page-intro">A collection of analytical and strategic projects built using AI as a core part of the workflow — not as a shortcut, but as a thinking partner, research accelerator, and production tool.</p>
+
+      <!-- TAB STRIP -->
+      <div class="tab-strip" role="tablist">
+        <button class="tab-btn active" role="tab" data-tab="marketplace" aria-selected="true">Marketplace Analytics</button>
+        <button class="tab-btn" role="tab" data-tab="infrastructure" aria-selected="false">Infrastructure Investment</button>
+        <button class="tab-btn" role="tab" data-tab="process" aria-selected="false">BNPL Process Design</button>
+        <button class="tab-btn" role="tab" data-tab="fashion" aria-selected="false">Fashion E-Commerce</button>
+        <button class="tab-btn" role="tab" data-tab="creative" aria-selected="false">AI Creative System</button>
+      </div>
+
+      <!-- ── PANEL 1: MARKETPLACE ANALYTICS ── -->
+      <div class="tab-panel active" id="panel-marketplace" role="tabpanel">
+        <div class="project-card">
+          <div class="card-meta">
+            <p class="card-category">Business Analytics</p>
+            <h2 class="card-title">Marketplace Revenue Analytics &amp; Growth Strategy</h2>
+            <p class="card-subtitle">Data-driven analysis of a classifieds marketplace · Jan 2023 – Jul 2024</p>
+            <div class="card-tags">
+              <span class="card-tag">Revenue Forecasting</span>
+              <span class="card-tag">Cohort Analysis</span>
+              <span class="card-tag">Funnel Analysis</span>
+              <span class="card-tag">Excel</span>
+              <span class="card-tag">Gamma AI</span>
+            </div>
+            <p class="deliverables-label">Deliverables</p>
+            <ul class="deliverables-list">
+              <li>Executive dashboard</li>
+              <li>Monthly forecast model</li>
+              <li>Growth opportunity analysis</li>
+              <li>Strategy presentation</li>
+            </ul>
+          </div>
+
+          <div class="card-body">
+            <p class="section-label">The Brief</p>
+            <p class="card-brief">Analyse 19 months of transactional data for an online car classifieds marketplace. Identify what's driving revenue, where value is being created or lost, and quantify concrete growth opportunities. Deliver an executive dashboard and a 2026 revenue forecast.</p>
+
+            <hr class="divider-thin" />
+
+            <p class="section-label">How AI Was Used</p>
+            <div class="ai-rows">
+              <div class="ai-row">
+                <div class="ai-row-icon">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
+                </div>
+                <p class="ai-row-text"><strong>Structuring the analysis.</strong> Used Claude to decompose the brief into a layered sub-question framework — revenue, growth decomposition, marketplace health, conversion funnel, segmentation — ensuring no dimension of the data went unexamined.</p>
+              </div>
+              <div class="ai-row">
+                <div class="ai-row-icon">
+                  <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                </div>
+                <p class="ai-row-text"><strong>Pattern recognition across dimensions.</strong> Iterated with Claude to surface non-obvious signals: that 69% of YoY growth was price-driven rather than volume, that returning users generate 53% more revenue, and that add-on attach rates sat at 7% against a 20–25% industry benchmark.</p>
+              </div>
+              <div class="ai-row">
+                <div class="ai-row-icon">
+                  <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                </div>
+                <p class="ai-row-text"><strong>Quantifying opportunities.</strong> Co-modelled two specific scenarios — a product mix shift and a badge attach rate increase — arriving at a $118.5K incremental annual revenue figure with full workings, not rough estimates.</p>
+              </div>
+              <div class="ai-row">
+                <div class="ai-row-icon">
+                  <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                </div>
+                <p class="ai-row-text"><strong>Translating to executive output.</strong> Used Gamma AI to convert analytical workings into a polished, visual presentation — maintaining analytical depth while making the narrative accessible to a non-technical audience.</p>
+              </div>
+            </div>
+
+            <hr class="divider-thin" />
+
+            <p class="section-label">Why This Transfers</p>
+            <div class="transferability">
+              <p>Structured data analysis and revenue opportunity modelling are core to any e-commerce, marketplace, or strategy role. This project demonstrates the ability to move from raw data to a boardroom-ready narrative — compressing work that would typically take a team several days into a single focused output. The AI-assisted approach is directly applicable to fast-moving environments where analytical rigour and speed are both required.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PANEL 2: INFRASTRUCTURE INVESTMENT ── -->
+      <div class="tab-panel" id="panel-infrastructure" role="tabpanel">
+        <div class="project-card">
+          <div class="card-meta">
+            <p class="card-category">Market Intelligence</p>
+            <h2 class="card-title">Infrastructure Investment Analysis: Power Hub Development</h2>
+            <p class="card-subtitle">Bankable investment case for a 780 MW power hub in Central Africa · 24-hour case study</p>
+            <div class="card-tags">
+              <span class="card-tag">Project Finance</span>
+              <span class="card-tag">PPA Modelling</span>
+              <span class="card-tag">Risk Assessment</span>
+              <span class="card-tag">Market Research</span>
+              <span class="card-tag">Excel</span>
+            </div>
+            <p class="deliverables-label">Deliverables</p>
+            <ul class="deliverables-list">
+              <li>Research data pack</li>
+              <li>30-year financial model</li>
+              <li>Risk &amp; opportunity matrix</li>
+              <li>Customer intelligence report</li>
+              <li>Sensitivity analysis</li>
+            </ul>
+          </div>
+
+          <div class="card-body">
+            <p class="section-label">The Brief</p>
+            <p class="card-brief">Produce a bankable, quantitative research pack for a $900M+ power infrastructure project in an unspecified Central African location — covering revenue opportunities, commercial risks, customer intelligence, and anything else material to an investment decision. No existing data was provided; all assumptions had to be sourced and defended.</p>
+
+            <hr class="divider-thin" />
+
+            <p class="section-label">How AI Was Used</p>
+            <div class="ai-rows">
+              <div class="ai-row">
+                <div class="ai-row-icon">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                </div>
+                <p class="ai-row-text"><strong>Geographic inference under uncertainty.</strong> Used Claude to synthesise textual clues from the brief — mining activity, sub-tropical climate, port characteristics — into a defensible location hypothesis (DRC/Cameroon/Zambia), with explicit flagging of what required validation.</p>
+              </div>
+              <div class="ai-row">
+                <div class="ai-row-icon">
+                  <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                </div>
+                <p class="ai-row-text"><strong>Domain research at speed.</strong> Leveraged AI to rapidly build cited, quantitative benchmarks across unfamiliar territory: cobalt mining energy intensity, PPA tariff ranges, African freight costs per tonne-km, carbon credit pricing — all sourced and referenced, not assumed.</p>
+              </div>
+              <div class="ai-row">
+                <div class="ai-row-icon">
+                  <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <p class="ai-row-text"><strong>Customer intelligence structuring.</strong> Co-developed commercial framing for each offtaker — including BATNA dynamics, decision-making unit mapping, and negotiation leverage assessment — translating raw data into deal-ready insight.</p>
+              </div>
+              <div class="ai-row">
+                <div class="ai-row-icon">
+                  <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                </div>
+                <p class="ai-row-text"><strong>Financial model architecture.</strong> Used AI as a thought partner to build a CAPEX → revenue → OPEX → cash flow → sensitivity structure from scratch, covering 30-year project economics with scenario analysis across PPA tariff, fuel price, CAPEX, and debt cost variables.</p>
+              </div>
+            </div>
+
+            <hr class="divider-thin" />
+
+            <p class="section-label">Why This Transfers</p>
+            <div class="transferability">
+              <p>The ability to enter an unfamiliar domain, rapidly build a credible knowledge base, and produce a structured financial case is valuable in any strategy, consulting, or commercial analyst role. This project demonstrates comfort with ambiguity, rigorous assumption documentation, and the kind of end-to-end thinking that separates a junior researcher from a strategic contributor. Delivered under a 24-hour constraint.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PANEL 3: BNPL PROCESS DESIGN ── -->
+      <div class="tab-panel" id="panel-process" role="tabpanel">
+        <div class="project-card">
+          <div class="card-meta">
+            <p class="card-category">Business Analysis</p>
+            <h2 class="card-title">Multi-Loan Payment Flow: Fintech Process Design</h2>
+            <p class="card-subtitle">End-to-end BA process for a group payment feature in a BNPL lending platform</p>
+            <div class="card-tags">
+              <span class="card-tag">User Story Mapping</span>
+              <span class="card-tag">BPMN</span>
+              <span class="card-tag">Fintech / BNPL</span>
+              <span class="card-tag">Lucid AI</span>
+              <span class="card-tag">Process Design</span>
+            </div>
+            <p class="deliverables-label">Deliverables</p>
+            <ul class="deliverables-list">
+              <li>Assumptions &amp; discovery doc</li>
+              <li>Phased user story</li>
+              <li>Swim-lane process diagram</li>
+            </ul>
+          </div>
+
+          <div class="card-body">
+            <p class="section-label">The Brief</p>
+            <p class="card-brief">Design the end-to-end business process for a new multi-loan group payment feature on a BNPL platform — covering three payment modes (pay all, pay selected, pay custom), compliance and audit requirements, edge cases such as locked loans, and FIFO allocation logic for partial payments.</p>
+
+            <hr class="divider-thin" />
+
+            <p class="section-label">How AI Was Used</p>
+            <div class="ai-rows">
+              <div class="ai-row">
+                <div class="ai-row-icon">
+                  <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                </div>
+                <p class="ai-row-text"><strong>Assumption documentation before design.</strong> Used AI to systematically surface and articulate all underlying assumptions — business goals, MVP scope boundaries, regulatory obligations, user financial literacy, and FIFO allocation rationale — before a single process step was designed.</p>
+              </div>
+              <div class="ai-row">
+                <div class="ai-row-icon">
+                  <svg viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+                </div>
+                <p class="ai-row-text"><strong>User story architecture.</strong> Structured a phased, decision-branched user story covering loan retrieval logic, eligibility filtering, locked loan handling, full vs. custom payment paths, and payment gateway routing — with system behaviours and customer-facing steps clearly separated.</p>
+              </div>
+              <div class="ai-row">
+                <div class="ai-row-icon">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+                </div>
+                <p class="ai-row-text"><strong>AI-to-diagram translation via Lucid AI.</strong> Used Lucid AI to convert the structured narrative into a swim-lane process diagram — a deliberate tool chain: Claude for structured thinking, specialist tooling for visual output. The diagram captures multi-lane decision logic including system, customer, and payment gateway actors.</p>
+              </div>
+            </div>
+
+            <hr class="divider-thin" />
+
+            <p class="section-label">Why This Transfers</p>
+            <div class="transferability">
+              <p>Documenting assumptions before designing processes is a hallmark of senior BA work — it's where most projects quietly fail. This project shows the ability to translate a complex, multi-path business problem into a structured, auditable artefact that engineering, product, and compliance teams can all work from. Directly applicable to any BA, PM, or operations role in fintech, e-commerce, or platform businesses.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PANEL 4: FASHION E-COMMERCE ── -->
+      <div class="tab-panel" id="panel-fashion" role="tabpanel">
+        <div class="project-card">
+          <div class="card-meta">
+            <p class="card-category">E-Commerce</p>
+            <h2 class="card-title">Fashion E-Commerce Audit &amp; 30-Day Playbook</h2>
+            <p class="card-subtitle">Unsolicited brand audit and onboarding strategy for GCC digital operations across two global fashion brands</p>
+            <div class="card-tags">
+              <span class="card-tag">Brand Audit</span>
+              <span class="card-tag">GCC / Localisation</span>
+              <span class="card-tag">Fashion E-Commerce</span>
+              <span class="card-tag">Gamma AI</span>
+              <span class="card-tag">Excel</span>
+            </div>
+            <p class="deliverables-label">Deliverables</p>
+            <ul class="deliverables-list">
+              <li>GCC vs. global brand audit</li>
+              <li>Weekly refresh tracker</li>
+              <li>30-day onboarding playbook</li>
+              <li>Mock platform ticket</li>
+              <li>Learning plan letter</li>
+            </ul>
+          </div>
+
+          <div class="card-body">
+            <p class="section-label">The Brief</p>
+            <p class="card-brief">Self-initiated. Conducted a live side-by-side audit of GCC vs. US e-commerce experiences for two global fashion brands, built a structured weekly refresh tracker, and produced a 30-day onboarding playbook — as a demonstration of initiative and genuine domain knowledge before any offer was extended.</p>
+
+            <hr class="divider-thin" />
+
+            <p class="section-label">How AI Was Used</p>
+            <div class="ai-rows">
+              <div class="ai-row">
+                <div class="ai-row-icon">
+                  <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </div>
+                <p class="ai-row-text"><strong>Domain insight came first, AI came second.</strong> The audit observations — Arabic localisation bug, Eid vs. casual wear campaign mismatch, PDP naming inconsistencies, regional image count gaps — were sourced by actually auditing both live sites. AI structured and elevated those findings into professional deliverable formats, not generated them.</p>
+              </div>
+              <div class="ai-row">
+                <div class="ai-row-icon">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
+                </div>
+                <p class="ai-row-text"><strong>Tracker and audit framework design.</strong> Used AI to translate raw observations into a production-ready weekly refresh tracker with status logic, priority flags, platform ticket fields, and key observation callouts — mirroring the workflow of an actual e-commerce operations team.</p>
+              </div>
+              <div class="ai-row">
+                <div class="ai-row-icon">
+                  <svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+                </div>
+                <p class="ai-row-text"><strong>30-day playbook structuring.</strong> Used AI to shape a week-by-week onboarding plan grounded in real e-commerce operational logic — learn before you touch, own the checklist, run a full cycle solo, propose improvements — in a format a hiring manager could evaluate immediately.</p>
+              </div>
+              <div class="ai-row">
+                <div class="ai-row-icon">
+                  <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </div>
+                <p class="ai-row-text"><strong>Professional-grade communication artefacts.</strong> Used AI to draft a mock platform provider ticket — complete with steps to reproduce, rollback plan, and priority rationale — demonstrating operational communication standards without needing prior experience at this level.</p>
+              </div>
+            </div>
+
+            <hr class="divider-thin" />
+
+            <p class="section-label">Why This Transfers</p>
+            <div class="transferability">
+              <p>This project demonstrates something most portfolios can't show: the combination of genuine regional knowledge (growing up between Dubai and Canada, understanding what the GCC digital experience feels like as a consumer) with the analytical rigour to document it systematically. The tracker and playbook formats are directly reusable in any e-commerce operations, digital merchandising, or brand management role. The self-initiated nature signals ownership mentality over task-execution mentality.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PANEL 5: AI CREATIVE SYSTEM ── -->
+      <div class="tab-panel" id="panel-creative" role="tabpanel">
+        <div class="project-card">
+          <div class="card-meta">
+            <p class="card-category">AI System Design</p>
+            <h2 class="card-title">AI Ideation Engine: Luxury Brand Creative System</h2>
+            <p class="card-subtitle">End-to-end design of a scalable AI creative pipeline for a premium DTC brand's YouTube advertising</p>
+            <div class="card-tags">
+              <span class="card-tag">Prompt Engineering</span>
+              <span class="card-tag">AI Workflow Design</span>
+              <span class="card-tag">Creative Strategy</span>
+              <span class="card-tag">Systems Thinking</span>
+              <span class="card-tag">Claude Projects</span>
+            </div>
+            <p class="deliverables-label">Deliverables</p>
+            <ul class="deliverables-list">
+              <li>8-module system architecture</li>
+              <li>Production Claude Project instructions</li>
+              <li>3 knowledge files</li>
+              <li>End-to-end sample system run</li>
+              <li>Formal design document</li>
+            </ul>
+          </div>
+
+          <div class="card-body">
+            <p class="section-label">The Brief</p>
+            <p class="card-brief">Design a Claude Project capable of generating novel, production-ready YouTube ad concepts for a luxury mattress brand — replacing a stalled internal creative pipeline with a reproducible, scalable AI system that non-technical marketers could operate independently.</p>
+
+            <hr class="divider-thin" />
+
+            <p class="section-label">How AI Was Used</p>
+            <div class="ai-rows">
+              <div class="ai-row">
+                <div class="ai-row-icon">
+                  <svg viewBox="0 0 24 24"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                </div>
+                <p class="ai-row-text"><strong>Strategic thinking before prompting.</strong> Before writing a single Claude instruction, built a full pre-AI phase: context immersion across 9 dimensions, first-principles problem decomposition, and a 12-insight synthesis. This shaped what the system needed to do — rather than letting the tool define the approach.</p>
+              </div>
+              <div class="ai-row">
+                <div class="ai-row-icon">
+                  <svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                </div>
+                <p class="ai-row-text"><strong>Used AI to prompt AI.</strong> Claude was used iteratively to develop, stress-test, and refine the Claude Project instructions themselves — treating prompt writing as a design problem with feedback loops, not a one-shot task. The output of one AI conversation became the structured input for the next.</p>
+              </div>
+              <div class="ai-row">
+                <div class="ai-row-icon">
+                  <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                </div>
+                <p class="ai-row-text"><strong>Prompt engineering as system architecture.</strong> Designed an 8-module Claude Project — Input Normalization through to Output Packaging — with cross-cutting constraints (luxury tone filter, cliché blacklist, feasibility validator) active across all modules. Claude treated as an algorithm executor, not a magic output machine.</p>
+              </div>
+              <div class="ai-row">
+                <div class="ai-row-icon">
+                  <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                </div>
+                <p class="ai-row-text"><strong>Knowledge file architecture.</strong> Produced three structured knowledge files — Context Immersion, Strategic Problem Definition, and Insight Extraction — to feed the Claude Project with domain context it couldn't derive from conversation alone. The layer most people skip; the one that separates a working system from a well-written prompt.</p>
+              </div>
+            </div>
+
+            <hr class="divider-thin" />
+
+            <p class="section-label">Why This Transfers</p>
+            <div class="transferability">
+              <p>AI workflow engineering — the ability to design systems that use AI reliably, not just use AI occasionally — is one of the most differentiated skills in the current market. This project demonstrates it at a systems level: problem decomposition, constraint encoding, reproducibility design, and honest trade-off documentation. Applicable to any role where AI is being integrated into a real operational or creative workflow, rather than used ad hoc.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end .page -->
+
+    <footer>
+      <p>© 2026 Deena Adamjee</p>
+      <p><a href="https://linkedin.com/in/yourprofile" target="_blank">LinkedIn</a></p>
+    </footer>
+
+    <script>
+      const tabs = document.querySelectorAll('.tab-btn');
+      const panels = document.querySelectorAll('.tab-panel');
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.tab;
+
+          tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+          panels.forEach(p => p.classList.remove('active'));
+
+          tab.classList.add('active');
+          tab.setAttribute('aria-selected', 'true');
+          document.getElementById('panel-' + target).classList.add('active');
+        });
+      });
+    </script>
+
+  </body>
+</html>
